@@ -11,6 +11,9 @@ Open a project, yell at its foreman, watch the crew sweat.</p>
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
+<p align="center"><a href="img/sweatshop-trailer.mp4"><img src="img/promo-poster.jpg" alt="Watch the 48-second trailer" width="720"></a><br>
+<sub>▶ Watch the 48-second trailer</sub></p>
+
 ![A foreman and its crew, mid-rage](img/rage.png)
 
 Sweatshop runs **Claude Code** and **Codex**, the coding agents you already have, and turns
@@ -33,10 +36,16 @@ Download the file for your computer from
 | System | File | How |
 | --- | --- | --- |
 | Windows 10 and 11 (64-bit) | `Sweatshop_<version>_x64-setup.exe` | Run it. |
-| Linux, any distribution | `Sweatshop_<version>_amd64.AppImage` | `chmod +x` it, then run it. |
+| Linux, any distribution (Arch, Omarchy, Fedora, …) | `Sweatshop_<version>_amd64.AppImage` | `chmod +x` it, then run it. |
 | Debian, Ubuntu and friends | `Sweatshop_<version>_amd64.deb` | `sudo apt install ./Sweatshop_<version>_amd64.deb` |
 
 There's no macOS build yet.
+
+**Linux notes.**
+- The AppImage needs FUSE 2. On Arch and Omarchy that's `sudo pacman -S fuse2`; on Ubuntu 24.04 it's
+  `sudo apt install libfuse2t64`.
+- If the window opens blank (it can happen on Wayland, Hyprland and NVIDIA), start it with
+  `WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Sweatshop_<version>_amd64.AppImage`.
 
 **"Windows protected your PC."** Windows shows this the first time because the installer isn't
 signed with a paid certificate. Click **More info**, then **Run anyway**. The app's own updates
@@ -159,8 +168,10 @@ works through them in the background, even with the window closed:
 
 ![The Tickets page](img/tickets.png)
 
-The **Tickets** page lists the open tickets of the repo they'd go into, from GitHub, Linear and Plane
-together, with their labels, status, priority and who has them. Search and filter them, press **+**
+The **Tickets** page shows one repo's open tickets at a time, with labels, status, priority and who
+has them. No factory needed: every repo shows its GitHub issues, Linear too once its key is saved,
+and a factory's own tracker (Linear, Plane or GitHub) comes first. Pick the repo in the sidebar and
+the tracker in the page's head. With a factory, search and filter them, press **+**
 (or X) to add tickets to a batch in the order you want them worked, then hand the batch to the
 factory. Open a ticket to read it in full, send it straight in (F), or put it in a chat on its repo
 as an order to edit and send. Tickets already on the line show where they are.
@@ -216,6 +227,9 @@ Orders run in a background service, not in the window. Close Sweatshop, or let i
 foremen keep going. Open it again and every order is where you left it. The service quits by
 itself after 10 minutes with nothing to do.
 
+Restarting the computer does stop a running order. Its chat is kept, and the cut-off reply has a
+**Carry on** button that tells the foreman to pick up where it left off, in the same conversation.
+
 ---
 
 ## Privacy and safety
@@ -252,6 +266,8 @@ itself after 10 minutes with nothing to do.
 | Docker box says Docker isn't running | Start Docker Desktop (or the Docker service), then the ↻ button in Settings → Permissions. |
 | Docker box: Claude Code isn't logged in on a Mac | Claude Code keeps its Mac login in the Keychain, which a container can't read. Run `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN`, or use Codex. |
 | The factory can't open pull requests | Install the GitHub CLI and run `gh auth login`. |
+| The AppImage won't start | Install FUSE 2: `sudo pacman -S fuse2` (Arch, Omarchy) or `sudo apt install libfuse2t64` (Ubuntu 24.04). |
+| The window is blank on Linux | Start it with `WEBKIT_DISABLE_DMABUF_RENDERER=1` in front (see [Install](#install)). |
 | A machine won't connect | Make sure `ssh name` works in a terminal first, without a password prompt. |
 
 **Found a bug?** Settings → Updates → **Copy the log** copies what went wrong lately, with tokens
